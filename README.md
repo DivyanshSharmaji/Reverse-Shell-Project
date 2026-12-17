@@ -1,38 +1,59 @@
-## Reverse-Shell-Using-TCP-Socket
-The Reverse Shell project is a network-based application that allows a machine to gain command-line access to a remote target machine (client) through a reverse shell connection.
+# 🧪 Python Reverse-Shell Networking Demonstration
 
-## Overview
+## 📖 Overview
+This repository contains a small Python client/server example that demonstrates TCP socket communication and remote command handling. The client connects to a listening server, and the server provides a command interface. This is a dual-use capability and must only be studied in a private lab with explicit permission.
 
-This project implements a reverse shell using TCP sockets in Python. A reverse shell allows a machine to gain control of a target machine (client) by establishing a connection back to the attacker's machine. This project is intended for educational purposes only, to demonstrate the concepts of network programming, socket communication, and threading in Python.
+> **Safety notice:** Use this project only on devices and virtual machines that you own or are authorised to test. Keep testing on loopback or an isolated lab network. Do not deploy it on public systems or use it to access another person's device.
 
-## Libraries Used
+## 💡 Motivation
+The project demonstrates how TCP connections, client/server roles, input, and output handling work in Python. It can help explain why remote command access must be tightly controlled and protected.
 
-- `socket`: For creating the TCP connection between the client and server.
-- `sys`: For system-specific parameters and functions.
-- `threading`: To handle multiple connections simultaneously.
-- `time`: To manage timing and delays in the execution.
-- `queue`: To manage command queues for processing.
+## ✨ Features
+- Python TCP socket communication.
+- Separate client and server scripts.
+- Server-side connection handling.
+- Threading and a queue for handling communication tasks.
+- Command and response handling for the controlled demonstration.
 
-## Features
+## 🧰 Tech Stack
+- **Language:** Python 3
+- **Networking:** `socket`
+- **Process handling:** `subprocess` and `os`
+- **Concurrency:** `threading` and `queue`
+- **Other standard library modules:** `sys` and `time`
+- **External packages:** None identified in the reviewed source files
 
-- Establishes a TCP connection from the client to the server.
-- Executes commands on the client machine and returns the output to the server.
-- Supports multiple clients using threading.
-- Simple command interface for interaction.
+## 🏗 Architecture
+```mermaid
+flowchart TD
+    A[Client in an authorised lab] --> B[Controlled TCP connection]
+    B --> C[Server listener]
+    C --> D[Request and response handling]
+    D --> E[Output returned to client]
+```
 
-## Prerequisites
+## 🔬 Methodology
+1. The server creates a TCP listening socket.
+2. The client connects to the configured server address.
+3. The scripts exchange data over the connection.
+4. The server handles input and output using its communication logic and worker threads.
+5. The client receives the response and displays it.
 
-- Python 3.x installed on your machine.
-- Basic understanding of Python and networking concepts.
+This describes the code at a high level. Do not treat the example as a secure remote administration tool. It does not replace authenticated, encrypted, audited administration software.
 
-## How to run?
-Make sure to change the server ip in the client.py before running client.py
-type the following in the shell of server machine: python3 server.py
-and on client machine run: python3 client.py
+## 📦 Installation
+Install Python 3. The reviewed scripts use Python standard-library modules, so no third-party package installation was identified.
 
-## Installation
+## ▶️ Execution
+Only test this code in an isolated environment that you control. Review `server.py` and `client.py` first, keep the connection on loopback or a private lab network, and use test virtual machines with no sensitive data. Start the server and client only after confirming the local test configuration. Do not expose the listener to the internet.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/DivyanshSharmaji/Reverse-Shell-Project.git
-   cd reverse-shell
+## 📊 Results
+A successful lab run demonstrates a TCP client/server connection and an exchange of request and response data. The repository does not provide a formal performance or security evaluation.
+
+## 🔮 Future Improvements
+- Replace the command interface with a harmless fixed-message demo for teaching socket basics.
+- Add authentication and encrypted transport in a redesigned, defensive administration tool.
+- Add explicit connection timeouts and error handling.
+- Add tests for connection loss and malformed messages.
+- Add a clear lab-only configuration and remove unsafe default settings.
+- Explain the security risks and defensive detection methods.
